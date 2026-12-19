@@ -1,0 +1,7 @@
+# Keep repository-only files out of WordPress theme release archives.
+/.gitattributes export-ignore
+/.github/ export-ignore
+/.gitignore export-ignore
+/CLAUDE.md export-ignore
+/chat20260608.md export-ignore
+/docs/ export-ignore
