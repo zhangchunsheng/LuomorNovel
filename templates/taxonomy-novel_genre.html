@@ -1,30 +1,31 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--xl);margin-bottom:var(--wp--preset--spacing--xl)">
+<!-- wp:group {"tagName":"main","className":"luomor-archive-page","style":{"spacing":{"margin":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group luomor-archive-page" style="margin-top:var(--wp--preset--spacing--xl);margin-bottom:var(--wp--preset--spacing--xl)">
 
-<!-- wp:query-title {"type":"archive","level":1} /-->
-
-<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group">
-<!-- wp:term {"taxonomy":"novel_genre","className":"luomor-active-filter"} /-->
+<!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:query-title {"type":"archive","level":1,"className":"luomor-page-title"} /-->
+<!-- wp:paragraph {"className":"luomor-page-intro"} -->
+<p class="luomor-page-intro">按类型和连载状态筛选，缩小你的阅读清单。</p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 
-<!-- wp:columns {"align":"wide"} -->
-<div class="wp-block-columns alignwide">
+<!-- wp:columns {"align":"wide","className":"luomor-taxonomy-layout"} -->
+<div class="wp-block-columns alignwide luomor-taxonomy-layout">
 
-<!-- wp:column {"width":"280px"} -->
-<div class="wp-block-column" style="flex-basis:280px">
+<!-- wp:column {"width":"240px","className":"luomor-filter-sidebar"} -->
+<div class="wp-block-column luomor-filter-sidebar" style="flex-basis:240px">
 
-<!-- wp:heading {"level":3,"fontSize":"medium"} -->
-<h3 class="wp-block-heading">筛选</h3>
+<!-- wp:heading {"level":2,"fontSize":"medium"} -->
+<h2 class="wp-block-heading has-medium-font-size">筛选</h2>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"luomor-filter-group"} -->
 <div class="wp-block-group luomor-filter-group">
-<!-- wp:heading {"level":4,"fontSize":"small"} -->
-<h4 class="wp-block-heading">小说类型</h4>
+<!-- wp:heading {"level":3,"fontSize":"small"} -->
+<h3 class="wp-block-heading has-small-font-size">小说类型</h3>
 <!-- /wp:heading -->
 <!-- wp:terms {"taxonomy":"novel_genre","className":"luomor-filter-list"} /-->
 </div>
@@ -32,8 +33,8 @@
 
 <!-- wp:group {"className":"luomor-filter-group"} -->
 <div class="wp-block-group luomor-filter-group">
-<!-- wp:heading {"level":4,"fontSize":"small"} -->
-<h4 class="wp-block-heading">状态</h4>
+<!-- wp:heading {"level":3,"fontSize":"small"} -->
+<h3 class="wp-block-heading has-small-font-size">连载状态</h3>
 <!-- /wp:heading -->
 <!-- wp:terms {"taxonomy":"novel_status","className":"luomor-filter-list"} /-->
 </div>
@@ -42,31 +43,37 @@
 </div>
 <!-- /wp:column -->
 
-<!-- wp:column -->
-<div class="wp-block-column">
+<!-- wp:column {"className":"luomor-taxonomy-results"} -->
+<div class="wp-block-column luomor-taxonomy-results">
 
 <!-- wp:query {"query":{"perPage":12,"pages":0,"offset":0,"postType":"novel","order":"desc","orderBy":"date","inherit":true}} -->
 <div class="wp-block-query">
 
 <!-- wp:post-template {"layout":{"type":"grid","columnCount":2}} -->
 
-<!-- wp:group {"className":"luomor-novel-card","layout":{"type":"default"}} -->
-<div class="wp-block-group luomor-novel-card">
-<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"2/3","sizeSlug":"novel-cover-thumb","style":{"border":{"radius":"8px"}}} /-->
-<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"medium"} /-->
+<!-- wp:group {"tagName":"article","className":"luomor-novel-card","layout":{"type":"default"}} -->
+<article class="wp-block-group luomor-novel-card">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"2/3","sizeSlug":"novel-cover"} /-->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
 <!-- wp:post-terms {"term":"novel_genre","className":"luomor-genre-tags","fontSize":"small"} /-->
 <!-- wp:post-terms {"term":"novel_status","className":"luomor-status-badge"} /-->
 <!-- wp:post-excerpt {"moreText":"","excerptLength":35,"fontSize":"small"} /-->
-</div>
+</article>
 <!-- /wp:group -->
 
 <!-- /wp:post-template -->
 
 <!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
-<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-previous {"label":"上一页"} /-->
 <!-- wp:query-pagination-numbers /-->
-<!-- wp:query-pagination-next /-->
+<!-- wp:query-pagination-next {"label":"下一页"} /-->
 <!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>这个分类下暂无小说，请尝试其他筛选条件。</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results -->
 
 </div>
 <!-- /wp:query -->

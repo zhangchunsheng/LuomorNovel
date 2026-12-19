@@ -1,65 +1,72 @@
-<!-- wp:group {"style":{"spacing":{"margin":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--xl);margin-bottom:var(--wp--preset--spacing--xl)">
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:columns {"align":"wide"} -->
-<div class="wp-block-columns alignwide">
+<!-- wp:group {"tagName":"main","className":"luomor-single-novel","style":{"spacing":{"margin":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group luomor-single-novel" style="margin-top:var(--wp--preset--spacing--xl);margin-bottom:var(--wp--preset--spacing--xl)">
 
-<!-- wp:column {"width":"320px"} -->
-<div class="wp-block-column" style="flex-basis:320px">
-<!-- wp:post-featured-image {"isLink":false,"aspectRatio":"2/3","sizeSlug":"novel-cover","style":{"border":{"radius":"8px"}}} /-->
+<!-- wp:group {"tagName":"section","align":"wide","className":"luomor-novel-hero","layout":{"type":"default"}} -->
+<section class="wp-block-group alignwide luomor-novel-hero">
+
+<!-- wp:group {"className":"luomor-novel-cover","layout":{"type":"default"}} -->
+<div class="wp-block-group luomor-novel-cover">
+<!-- wp:post-featured-image {"isLink":false,"aspectRatio":"2/3","sizeSlug":"novel-cover"} /-->
 </div>
-<!-- /wp:column -->
+<!-- /wp:group -->
 
-<!-- wp:column -->
-<div class="wp-block-column">
+<!-- wp:group {"className":"luomor-novel-info","layout":{"type":"default"}} -->
+<div class="wp-block-group luomor-novel-info">
 
-<!-- wp:post-title {"level":1,"fontSize":"huge"} /-->
+<!-- wp:post-title {"level":1} /-->
 
-<!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group">
+<!-- wp:group {"className":"luomor-novel-taxonomies","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group luomor-novel-taxonomies">
 <!-- wp:post-terms {"term":"novel_status","className":"luomor-status-badge"} /-->
 <!-- wp:post-terms {"term":"novel_genre","className":"luomor-genre-tags"} /-->
 <!-- wp:post-terms {"term":"novel_tag","className":"luomor-tag-list","separator":" "} /-->
 </div>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"luomor-novel-meta","fontSize":"small"} -->
-<p class="luomor-novel-meta">作者：<span class="author-name"><!-- wp:post-author-name {"isLink":true} /--></span></p>
+<!-- wp:group {"className":"luomor-novel-meta","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group luomor-novel-meta">
+<!-- wp:paragraph -->
+<p>作者</p>
 <!-- /wp:paragraph -->
-
-<!-- wp:post-content {"fontSize":"normal"} /-->
+<!-- wp:post-author-name {"isLink":true} /-->
+</div>
+<!-- /wp:group -->
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons">
 <!-- wp:button {"className":"luomor-bookmark-btn"} -->
 <div class="wp-block-button luomor-bookmark-btn">
-<button class="wp-block-button__link wp-element-button" data-action="bookmark"><span class="bookmark-icon">&#9825;</span><span class="bookmark-text">收藏</span><span class="bookmark-count"></span></button>
+<button class="wp-block-button__link wp-element-button" data-action="bookmark"><span class="bookmark-icon" aria-hidden="true">&#9825;</span><span class="bookmark-text">收藏</span><span class="bookmark-count"></span></button>
 </div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
 
 </div>
-<!-- /wp:column -->
+<!-- /wp:group -->
 
-</div>
-<!-- /wp:columns -->
+</section>
+<!-- /wp:group -->
 
-<!-- wp:separator {"className":"is-style-wide"} /-->
-
-<!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading">章节目录</h2>
-<!-- /wp:heading -->
-
-<!-- wp:luomor/novel-toc /-->
-
-<!-- wp:separator {"className":"is-style-wide"} /-->
-
+<!-- wp:group {"tagName":"section","align":"wide","className":"luomor-novel-description","layout":{"type":"default"}} -->
+<section class="wp-block-group alignwide luomor-novel-description">
 <!-- wp:heading {"level":2} -->
 <h2 class="wp-block-heading">作品简介</h2>
 <!-- /wp:heading -->
-
 <!-- wp:post-content /-->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","align":"wide","className":"luomor-novel-directory","layout":{"type":"default"}} -->
+<section class="wp-block-group alignwide luomor-novel-directory">
+<!-- wp:heading {"level":2} -->
+<h2 class="wp-block-heading">章节目录</h2>
+<!-- /wp:heading -->
+<!-- wp:luomor/novel-toc /-->
+</section>
+<!-- /wp:group -->
 
 </main>
 <!-- /wp:group -->

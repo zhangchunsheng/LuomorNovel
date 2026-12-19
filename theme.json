@@ -7,133 +7,59 @@
 			"defaultPalette": false,
 			"defaultGradients": false,
 			"palette": [
-				{
-					"slug": "paper",
-					"color": "#faf8f5",
-					"name": "Paper"
-				},
-				{
-					"slug": "ink",
-					"color": "#2d2d2d",
-					"name": "Ink"
-				},
-				{
-					"slug": "primary",
-					"color": "#8b5cf6",
-					"name": "Primary"
-				},
-				{
-					"slug": "accent",
-					"color": "#f59e0b",
-					"name": "Accent"
-				},
-				{
-					"slug": "muted",
-					"color": "#f0ece6",
-					"name": "Muted"
-				},
-				{
-					"slug": "surface",
-					"color": "#ffffff",
-					"name": "Surface"
-				}
+				{ "slug": "paper", "color": "#fbf8f1", "name": "书纸" },
+				{ "slug": "ink", "color": "#29251f", "name": "墨色" },
+				{ "slug": "primary", "color": "#8f5c0d", "name": "烙金" },
+				{ "slug": "accent", "color": "#b97b16", "name": "书签金" },
+				{ "slug": "muted", "color": "#e7ded0", "name": "纸页边缘" },
+				{ "slug": "surface", "color": "#fffdf9", "name": "纸面" }
 			],
 			"dark": {
 				"defaultPalette": false,
 				"palette": [
-					{
-						"slug": "paper",
-						"color": "#1a1a2e",
-						"name": "Paper Dark"
-					},
-					{
-						"slug": "ink",
-						"color": "#e0e0e0",
-						"name": "Ink Dark"
-					},
-					{
-						"slug": "primary",
-						"color": "#a78bfa",
-						"name": "Primary Dark"
-					},
-					{
-						"slug": "accent",
-						"color": "#fbbf24",
-						"name": "Accent Dark"
-					},
-					{
-						"slug": "muted",
-						"color": "#16213e",
-						"name": "Muted Dark"
-					},
-					{
-						"slug": "surface",
-						"color": "#0f3460",
-						"name": "Surface Dark"
-					}
+					{ "slug": "paper", "color": "#191713", "name": "夜间书纸" },
+					{ "slug": "ink", "color": "#e9e1d5", "name": "夜间墨色" },
+					{ "slug": "primary", "color": "#d9a441", "name": "夜间烙金" },
+					{ "slug": "accent", "color": "#e5b65a", "name": "夜间书签金" },
+					{ "slug": "muted", "color": "#353028", "name": "夜间纸页边缘" },
+					{ "slug": "surface", "color": "#24211c", "name": "夜间纸面" }
 				]
 			}
 		},
 		"typography": {
 			"fontFamilies": [
 				{
-					"name": "Reading Serif",
+					"name": "阅读宋体",
 					"slug": "reading-serif",
-					"fontFamily": "Georgia, 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', serif"
+					"fontFamily": "'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', 'STSong', Georgia, serif"
 				},
 				{
-					"name": "UI Sans",
+					"name": "界面黑体",
 					"slug": "ui-sans",
-					"fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif"
-				},
-				{
-					"name": "Mono",
-					"slug": "mono",
-					"fontFamily": "'JetBrains Mono', 'Fira Code', monospace"
+					"fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
 				}
 			],
 			"fontSizes": [
+				{ "name": "小", "slug": "small", "size": "0.8125rem" },
+				{ "name": "正文", "slug": "normal", "size": "1rem" },
+				{ "name": "中", "slug": "medium", "size": "1.125rem" },
 				{
-					"name": "Small",
-					"slug": "small",
-					"size": "0.875rem"
-				},
-				{
-					"name": "Normal",
-					"slug": "normal",
-					"size": "1rem"
-				},
-				{
-					"name": "Medium",
-					"slug": "medium",
-					"size": "1.125rem"
-				},
-				{
-					"name": "Large",
+					"name": "大",
 					"slug": "large",
 					"size": "1.25rem",
-					"fluid": {
-						"min": "1.125rem",
-						"max": "1.25rem"
-					}
+					"fluid": { "min": "1.125rem", "max": "1.25rem" }
 				},
 				{
-					"name": "Extra Large",
+					"name": "特大",
 					"slug": "x-large",
-					"size": "1.5rem",
-					"fluid": {
-						"min": "1.375rem",
-						"max": "1.5rem"
-					}
+					"size": "2rem",
+					"fluid": { "min": "1.5rem", "max": "2rem" }
 				},
 				{
-					"name": "Huge",
+					"name": "展示",
 					"slug": "huge",
-					"size": "2.5rem",
-					"fluid": {
-						"min": "2rem",
-						"max": "2.5rem"
-					}
+					"size": "3.75rem",
+					"fluid": { "min": "2.375rem", "max": "3.75rem" }
 				}
 			]
 		},
@@ -148,14 +74,14 @@
 			]
 		},
 		"layout": {
-			"contentSize": "720px",
+			"contentSize": "760px",
 			"wideSize": "1200px"
 		},
 		"useRootPaddingAwareAlignments": true,
 		"custom": {
 			"reading": {
-				"lineHeight": "1.8",
-				"paragraphSpacing": "1.5em"
+				"lineHeight": "2",
+				"paragraphSpacing": "1.35em"
 			}
 		}
 	},
@@ -167,7 +93,7 @@
 		"typography": {
 			"fontFamily": "var(--wp--preset--font-family--ui-sans)",
 			"fontSize": "var(--wp--preset--font-size--normal)",
-			"lineHeight": "1.6"
+			"lineHeight": "1.7"
 		},
 		"spacing": {
 			"blockGap": "1.5rem",
@@ -181,22 +107,28 @@
 		"blocks": {
 			"core/heading": {
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--ui-sans)",
-					"fontWeight": "600"
+					"fontFamily": "var(--wp--preset--font-family--reading-serif)",
+					"fontWeight": "700",
+					"lineHeight": "1.3"
+				}
+			},
+			"core/post-title": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--reading-serif)",
+					"fontWeight": "700",
+					"lineHeight": "1.3"
 				}
 			},
 			"core/post-content": {
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--reading-serif)",
-					"fontSize": "var(--wp--preset--font-size--large)",
+					"fontSize": "var(--wp--preset--font-size--normal)",
 					"lineHeight": "var(--custom--reading--line-height)"
 				}
 			},
 			"core/paragraph": {
 				"typography": {
-					"fontFamily": "var(--wp--preset--font-family--reading-serif)",
-					"fontSize": "var(--wp--preset--font-size--large)",
-					"lineHeight": "var(--custom--reading--line-height)"
+					"lineHeight": "1.75"
 				}
 			},
 			"core/navigation": {
@@ -207,40 +139,41 @@
 		},
 		"elements": {
 			"link": {
+				"color": { "text": "var(--wp--preset--color--primary)" },
+				"typography": { "textDecoration": "none" },
+				":hover": { "typography": { "textDecoration": "underline" } }
+			},
+			"button": {
 				"color": {
-					"text": "var(--wp--preset--color--primary)"
+					"background": "var(--wp--preset--color--primary)",
+					"text": "#ffffff"
+				},
+				"border": { "radius": "4px" },
+				"spacing": {
+					"padding": {
+						"top": "0.75rem",
+						"right": "1.25rem",
+						"bottom": "0.75rem",
+						"left": "1.25rem"
+					}
 				},
 				"typography": {
-					"textDecoration": "none"
+					"fontFamily": "var(--wp--preset--font-family--ui-sans)",
+					"fontWeight": "600"
 				},
 				":hover": {
-					"typography": {
-						"textDecoration": "underline"
+					"color": {
+						"background": "var(--wp--preset--color--ink)",
+						"text": "var(--wp--preset--color--paper)"
 					}
 				}
 			}
 		}
 	},
 	"templateParts": [
-		{
-			"area": "header",
-			"name": "header",
-			"title": "Header"
-		},
-		{
-			"area": "footer",
-			"name": "footer",
-			"title": "Footer"
-		},
-		{
-			"area": "uncategorized",
-			"name": "chapter-nav",
-			"title": "Chapter Navigation"
-		},
-		{
-			"area": "uncategorized",
-			"name": "novel-card",
-			"title": "Novel Card"
-		}
+		{ "area": "header", "name": "header", "title": "页头" },
+		{ "area": "footer", "name": "footer", "title": "页脚" },
+		{ "area": "uncategorized", "name": "chapter-nav", "title": "章节导航" },
+		{ "area": "uncategorized", "name": "novel-card", "title": "小说卡片" }
 	]
 }

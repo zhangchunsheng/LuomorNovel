@@ -130,7 +130,19 @@
 		document.body.classList.toggle( 'luomor-dark-mode' );
 		var isDark = document.body.classList.contains( 'luomor-dark-mode' );
 		localStorage.setItem( 'luomor-dark-mode', isDark ? '1' : '0' );
+		syncDarkModeButtons();
 	};
+
+	/**
+	 * 同步暗色模式按钮的可访问状态
+	 */
+	function syncDarkModeButtons() {
+		var isDark = document.body.classList.contains( 'luomor-dark-mode' );
+		document.querySelectorAll( '.luomor-dark-mode-btn button' ).forEach( function( button ) {
+			button.setAttribute( 'aria-pressed', isDark ? 'true' : 'false' );
+			button.setAttribute( 'title', isDark ? '切换到浅色模式' : '切换到暗色模式' );
+		} );
+	}
 
 	// 初始化暗色模式
 	( function() {
@@ -155,20 +167,35 @@
 		var fontBtn = document.querySelector( '.luomor-font-size-btn' );
 		if ( fontBtn ) {
 			var sizes = [ 'small', 'normal', 'medium', 'large', 'x-large' ];
-			var current = parseInt( localStorage.getItem( 'luomor-font-size' ) || '3', 10 );
-			fontBtn.addEventListener( 'click', function( e ) {
-				e.preventDefault();
-				current = ( current + 1 ) % sizes.length;
-				localStorage.setItem( 'luomor-font-size', current.toString() );
-				var content = document.querySelector( '.luomor-chapter-content' );
+			var sizeLabels = [ '小', '正常', '中', '大', '特大' ];
+			var current = parseInt( localStorage.getItem( 'luomor-font-size' ) || '2', 10 );
+			var content = document.querySelector( '.luomor-chapter-content' );
+			var button = fontBtn.querySelector( 'button' );
+
+			if ( isNaN( current ) || current < 0 || current >= sizes.length ) {
+				current = 2;
+			}
+
+			var applyFontSize = function() {
 				if ( content ) {
 					content.classList.remove( 'luomor-font-' + sizes.join( ' luomor-font-' ) );
 					content.classList.add( 'luomor-font-' + sizes[ current ] );
 				}
-				fontBtn.querySelector( 'button' ).textContent = 'A' +
-					( current > 2 ? '+' : current < 2 ? '-' : '' );
+				button.textContent = 'A' + ( current > 2 ? '+' : current < 2 ? '-' : '' );
+				button.setAttribute( 'aria-label', '调整正文字号，当前' + sizeLabels[ current ] );
+			};
+
+			fontBtn.addEventListener( 'click', function( e ) {
+				e.preventDefault();
+				current = ( current + 1 ) % sizes.length;
+				localStorage.setItem( 'luomor-font-size', current.toString() );
+				applyFontSize();
 			} );
+
+			applyFontSize();
 		}
+
+		syncDarkModeButtons();
 
 		// 小说详情页：返回链接
 		var backLink = document.querySelector( '.luomor-novel-back-link' );

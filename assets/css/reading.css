@@ -1,216 +1,990 @@
 /**
- * LuomorNovel 阅读样式
+ * LuomorNovel 前台视觉与响应式样式
  *
  * @package LuomorNovel
  */
 
 /* ============================================================
-   全局阅读样式
+   全局基础
    ============================================================ */
 
 body {
+	--luomor-text-secondary: #6d655b;
+	--luomor-book-shadow: rgba( 71, 50, 20, 0.14 );
+	--luomor-reading-width: 46rem;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	text-rendering: optimizeLegibility;
 }
 
-/* ============================================================
-   小说卡片
-   ============================================================ */
-
-.luomor-novel-card {
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
+body,
+input,
+textarea,
+select,
+button {
+	font-family: var( --wp--preset--font-family--ui-sans );
 }
 
-.luomor-novel-card:hover {
-	transform: translateY( -4px );
-	box-shadow: 0 8px 25px rgba( 0, 0, 0, 0.1 );
+img {
+	box-sizing: border-box;
 }
 
-.luomor-novel-card .wp-block-post-featured-image img {
-	width: 100%;
-	height: auto;
-	object-fit: cover;
+::selection {
+	background: var( --wp--preset--color--muted );
+	color: var( --wp--preset--color--ink );
 }
 
-.luomor-genre-tags {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem;
-	margin-top: 0.5rem;
+:where( a, button, input, textarea, select ):focus-visible {
+	outline: 3px solid var( --wp--preset--color--accent );
+	outline-offset: 3px;
 }
 
-.luomor-genre-tag {
-	display: inline-block;
-	padding: 0.2em 0.6em;
-	background: var( --wp--preset--color--muted, #f0ece6 );
-	border-radius: 4px;
-	font-size: 0.75rem;
-	color: var( --wp--preset--color--primary, #8b5cf6 );
-	text-decoration: none;
+:where( .wp-element-button, .wp-block-button__link, .wp-block-search__button ) {
+	min-height: 44px;
+	box-sizing: border-box;
+	transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
-.luomor-genre-tag:hover {
-	background: var( --wp--preset--color--primary, #8b5cf6 );
+.wp-block-button.is-style-outline .wp-block-button__link {
+	border-color: var( --wp--preset--color--primary );
+	color: var( --wp--preset--color--primary );
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: var( --wp--preset--color--primary );
 	color: #fff;
 }
 
-.luomor-status-badge {
-	display: inline-block;
-	padding: 0.2em 0.6em;
-	border-radius: 4px;
-	font-size: 0.75rem;
-	font-weight: 500;
+main.wp-block-group {
+	min-height: 52vh;
 }
 
-.luomor-status-badge .wp-block-post-terms a {
-	padding: 0.2em 0.6em;
-	border-radius: 4px;
-	font-size: 0.75rem;
-	font-weight: 500;
+.luomor-page-intro {
+	max-width: 42rem;
+	margin-top: -0.5rem;
+	color: var( --luomor-text-secondary );
+}
+
+.luomor-page-title,
+.luomor-archive-page > .wp-block-query-title {
+	margin-bottom: 0.75rem;
+	font-size: clamp( 2rem, 5vw, 3rem );
+	letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   页头、导航与搜索
+   ============================================================ */
+
+.wp-block-group.site-header {
+	position: relative;
+	z-index: 40;
+	display: grid;
+	grid-template-columns: auto minmax( 0, 1fr ) minmax( 190px, 250px ) auto;
+	align-items: center;
+	gap: 1.25rem;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1200px;
+	margin-right: auto;
+	margin-left: auto;
+	background: var( --wp--preset--color--paper );
+}
+
+.site-header > .wp-block-group:first-child {
+	gap: 0.65rem;
+	min-width: 0;
+}
+
+.site-header .wp-block-site-logo img {
+	box-sizing: border-box;
+	border: 1px solid var( --wp--preset--color--muted );
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.site-header .wp-block-site-title {
+	font-family: var( --wp--preset--font-family--reading-serif );
+	font-size: 1.25rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	white-space: nowrap;
+}
+
+.site-header .wp-block-site-title a,
+.site-footer .wp-block-site-title a {
+	color: var( --wp--preset--color--ink );
+}
+
+.site-header > .wp-block-navigation {
+	justify-self: end;
+}
+
+.site-header .wp-block-navigation a {
+	color: var( --wp--preset--color--ink );
+}
+
+.site-header .wp-block-navigation .wp-block-navigation-item__content {
+	padding: 0.5rem 0.25rem;
+}
+
+.site-header .wp-block-navigation .current-menu-item > .wp-block-navigation-item__content,
+.site-header .wp-block-navigation .wp-block-navigation-item__content:hover {
+	color: var( --wp--preset--color--primary );
+	text-decoration: none;
+	box-shadow: inset 0 -2px 0 var( --wp--preset--color--accent );
+}
+
+.site-header > .luomor-header-search {
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+}
+
+.luomor-header-auth {
+	font-size: 0.875rem;
+	white-space: nowrap;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open {
+	background: var( --wp--preset--color--paper );
+	color: var( --wp--preset--color--ink );
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+	font-family: var( --wp--preset--font-family--reading-serif );
+	font-size: 1.5rem;
+}
+
+.wp-block-search__inside-wrapper {
+	box-sizing: border-box;
+	min-height: 48px;
+	padding: 4px;
+	border: 1px solid var( --wp--preset--color--muted );
+	border-radius: 5px;
+	background: var( --wp--preset--color--surface );
+}
+
+.wp-block-search__inside-wrapper:focus-within {
+	border-color: var( --wp--preset--color--accent );
+	box-shadow: 0 0 0 1px var( --wp--preset--color--accent );
+}
+
+.wp-block-search__input {
+	min-width: 0;
+	padding: 0.65rem 0.85rem;
+	border: 0;
+	border-radius: 3px;
+	background: transparent;
+	color: var( --wp--preset--color--ink );
+	font-size: 1rem;
+}
+
+.wp-block-search__input::placeholder {
+	color: var( --luomor-text-secondary );
+	opacity: 1;
+}
+
+.wp-block-search__button {
+	margin: 0;
+	padding: 0.65rem 1.25rem;
+	border-radius: 3px;
+	background: var( --wp--preset--color--primary );
+	color: #fff;
+	font-weight: 600;
+}
+
+.luomor-header-search .wp-block-search__inside-wrapper {
+	min-height: 42px;
+	padding: 0;
+}
+
+.luomor-header-search .wp-block-search__input {
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	font-size: 0.875rem;
+}
+
+/* ============================================================
+   首页：书页式主视觉
+   ============================================================ */
+
+.luomor-home-hero {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	margin-bottom: 3.5rem;
+	padding: clamp( 2.5rem, 7vw, 5.5rem ) clamp( 1.5rem, 6vw, 5rem );
+	overflow: hidden;
+	border-top: 1px solid var( --wp--preset--color--muted );
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+	border-left: 5px solid var( --wp--preset--color--accent );
+	background: var( --wp--preset--color--surface );
+}
+
+.luomor-home-hero::after {
+	position: absolute;
+	right: 4%;
+	bottom: -0.24em;
+	z-index: -1;
+	content: "阅";
+	color: var( --wp--preset--color--accent );
+	font-family: var( --wp--preset--font-family--reading-serif );
+	font-size: clamp( 10rem, 26vw, 22rem );
+	font-weight: 700;
+	line-height: 1;
+	opacity: 0.075;
+	pointer-events: none;
+}
+
+.luomor-home-hero .wp-block-heading {
+	max-width: 12em;
+	margin: 0 0 1.25rem;
+	font-size: clamp( 2.5rem, 6vw, 4.75rem );
+	line-height: 1.2;
+	letter-spacing: 0.035em;
+}
+
+.luomor-hero-tagline {
+	max-width: 34rem;
+	margin: 0 0 2rem;
+	color: var( --luomor-text-secondary );
+	font-family: var( --wp--preset--font-family--reading-serif );
+	font-size: clamp( 1rem, 2vw, 1.25rem );
+	line-height: 1.9;
+}
+
+.luomor-home-search {
+	width: 100%;
+	max-width: 620px;
+	margin: 0;
+}
+
+.luomor-home-section {
+	margin-top: 3.5rem;
+}
+
+.luomor-home-section > .wp-block-heading {
+	margin-bottom: 1.25rem;
+	font-size: clamp( 1.5rem, 3vw, 2rem );
+}
+
+.luomor-genre-nav,
+.luomor-filter-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem 1.25rem;
+	justify-content: flex-start;
+}
+
+.luomor-genre-nav a,
+.luomor-filter-list a {
+	padding: 0.3rem 0;
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+	color: var( --wp--preset--color--ink );
+	font-size: 0.9375rem;
+}
+
+.luomor-genre-nav a:hover,
+.luomor-filter-list a:hover {
+	border-bottom-color: var( --wp--preset--color--accent );
+	color: var( --wp--preset--color--primary );
 	text-decoration: none;
 }
 
-/* 状态颜色 */
+/* ============================================================
+   小说书架与卡片
+   ============================================================ */
+
+.wp-block-post-template.is-layout-grid {
+	gap: 2.25rem 1.5rem;
+}
+
+.luomor-novel-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-width: 0;
+	height: 100%;
+	padding: 0 0 1.35rem;
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+	background: transparent;
+}
+
+.luomor-novel-card .wp-block-post-featured-image {
+	margin: 0 5px 1.15rem 0;
+}
+
+.luomor-novel-card .wp-block-post-featured-image img,
+.luomor-novel-card-pattern .luomor-card-cover img {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	border-radius: 3px 9px 9px 3px;
+	box-shadow: -4px 4px 0 var( --wp--preset--color--muted ), -5px 5px 0 var( --luomor-book-shadow );
+	object-fit: cover;
+	transition: transform 180ms ease;
+}
+
+.luomor-novel-card:hover .wp-block-post-featured-image img {
+	transform: translateY( -3px );
+}
+
+.luomor-novel-card .wp-block-post-title {
+	margin: 0 0 0.55rem;
+	font-size: 1.125rem;
+	line-height: 1.45;
+}
+
+.luomor-novel-card .wp-block-post-title a {
+	display: -webkit-box;
+	overflow: hidden;
+	color: var( --wp--preset--color--ink );
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.luomor-novel-card .wp-block-post-title a:hover {
+	color: var( --wp--preset--color--primary );
+	text-decoration: none;
+}
+
+.luomor-novel-card .wp-block-post-excerpt {
+	margin: auto 0 0;
+	padding-top: 0.65rem;
+	color: var( --luomor-text-secondary );
+	font-size: 0.875rem;
+	line-height: 1.7;
+}
+
+.luomor-novel-card .wp-block-post-excerpt__excerpt {
+	display: -webkit-box;
+	margin-bottom: 0;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+.luomor-novel-card .wp-block-post-excerpt__more-text {
+	display: none;
+}
+
+.luomor-genre-tags,
+.luomor-tag-list,
+.luomor-status-badge,
+.luomor-card-genres {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem 0.75rem;
+	margin: 0;
+}
+
+.luomor-genre-tags a,
+.luomor-genre-tag,
+.luomor-tag-list a {
+	display: inline-block;
+	padding: 0.1rem 0.45rem;
+	border-left: 2px solid var( --wp--preset--color--accent );
+	border-radius: 0;
+	background: transparent;
+	color: var( --luomor-text-secondary );
+	font-size: 0.75rem;
+	line-height: 1.5;
+	text-decoration: none;
+}
+
+.luomor-genre-tags a:hover,
+.luomor-genre-tag:hover,
+.luomor-tag-list a:hover {
+	background: var( --wp--preset--color--muted );
+	color: var( --wp--preset--color--primary );
+}
+
+.luomor-status-badge a {
+	display: inline-block;
+	padding: 0.2rem 0.55rem;
+	border: 1px solid var( --wp--preset--color--muted );
+	border-radius: 3px;
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.5;
+	text-decoration: none;
+}
+
 .wp-block-post-terms a[href*="novel-status/ongoing"],
 .luomor-status-badge a[href*="novel-status/ongoing"] {
-	background: #dbeafe;
-	color: #1e40af;
+	border-color: #b8c9dc;
+	background: #edf3f8;
+	color: #315978;
 }
 
 .wp-block-post-terms a[href*="novel-status/completed"],
 .luomor-status-badge a[href*="novel-status/completed"] {
-	background: #d1fae5;
-	color: #065f46;
+	border-color: #b8cdbc;
+	background: #eff6ef;
+	color: #396443;
 }
 
 .wp-block-post-terms a[href*="novel-status/hiatus"],
 .luomor-status-badge a[href*="novel-status/hiatus"] {
-	background: #fef3c7;
-	color: #92400e;
+	border-color: #ddcaa3;
+	background: #faf3e5;
+	color: #76551c;
+}
+
+.luomor-novel-card-pattern {
+	display: grid;
+	grid-template-columns: minmax( 110px, 180px ) minmax( 0, 1fr );
+	gap: 1.5rem;
+}
+
+.luomor-card-title {
+	margin: 0 0 0.75rem;
+	font-family: var( --wp--preset--font-family--reading-serif );
+}
+
+.luomor-card-title a {
+	color: var( --wp--preset--color--ink );
+}
+
+.luomor-card-excerpt {
+	color: var( --luomor-text-secondary );
+}
+
+.luomor-card-meta {
+	display: flex;
+	gap: 1rem;
+	color: var( --luomor-text-secondary );
+	font-size: 0.8125rem;
 }
 
 /* ============================================================
-   小说阅读页
+   小说详情
    ============================================================ */
 
-.luomor-chapter-content {
-	font-family: Georgia, 'Noto Serif SC', 'Source Han Serif CN', 'Songti SC', serif;
-	font-size: var( --wp--preset--font-size--large, 18px );
-	line-height: 1.8;
-	max-width: 720px;
+.luomor-novel-hero {
+	display: grid;
+	grid-template-columns: 260px minmax( 0, 1fr );
+	gap: clamp( 2rem, 5vw, 4rem );
+	align-items: center;
+	max-width: 1040px;
 	margin: 0 auto;
-	padding: 2rem 1rem;
+}
+
+.luomor-novel-cover {
+	min-width: 0;
+	margin: 0;
+}
+
+.luomor-novel-cover .wp-block-post-featured-image {
+	margin: 0 7px 0 0;
+}
+
+.luomor-novel-cover img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 3;
+	border-radius: 4px 12px 12px 4px;
+	box-shadow: -6px 6px 0 var( --wp--preset--color--muted ), -8px 8px 0 var( --luomor-book-shadow );
+	object-fit: cover;
+}
+
+.luomor-novel-info {
+	min-width: 0;
+}
+
+.luomor-novel-info .wp-block-post-title {
+	margin: 0 0 1rem;
+	font-size: clamp( 2rem, 5vw, 3.5rem );
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.luomor-novel-taxonomies {
+	gap: 0.5rem 1rem;
+	align-items: center;
+	margin-bottom: 1.25rem;
+}
+
+.luomor-novel-meta {
+	gap: 0.35rem;
+	margin: 0 0 1.5rem;
+	color: var( --luomor-text-secondary );
+	font-size: 0.875rem;
+}
+
+.luomor-novel-meta .wp-block-post-author-name {
+	display: inline;
+}
+
+.luomor-bookmark-btn .wp-element-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-width: 128px;
+}
+
+.luomor-bookmark-btn .bookmark-icon {
+	font-size: 1.2em;
+	line-height: 1;
+}
+
+.luomor-bookmark-btn.is-bookmarked .bookmark-icon {
+	color: #ffd3c8;
+}
+
+.luomor-novel-description,
+.luomor-novel-directory {
+	max-width: 920px;
+	margin: 3.5rem auto 0;
+	padding-top: 2rem;
+	border-top: 1px solid var( --wp--preset--color--muted );
+}
+
+.luomor-novel-description > .wp-block-heading,
+.luomor-novel-directory > .wp-block-heading {
+	margin-bottom: 1.25rem;
+	font-size: 1.5rem;
+}
+
+.luomor-novel-description .wp-block-post-content {
+	max-width: 46rem;
+	margin: 0;
+	font-size: 1.0625rem;
+	line-height: 1.95;
+}
+
+/* 章节目录 */
+.luomor-toc-list {
+	display: grid;
+	grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	column-gap: 2rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.luomor-toc-list li {
+	min-width: 0;
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+}
+
+.luomor-toc-list a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 48px;
+	box-sizing: border-box;
+	padding: 0.75rem 0.6rem;
+	color: var( --wp--preset--color--ink );
+	text-decoration: none;
+	transition: background-color 150ms ease;
+}
+
+.luomor-toc-list a:hover {
+	background: var( --wp--preset--color--surface );
+	color: var( --wp--preset--color--primary );
+}
+
+.luomor-toc-list .chapter-title {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.luomor-toc-list .chapter-number {
+	flex-shrink: 0;
+	color: var( --luomor-text-secondary );
+	font-size: 0.75rem;
+}
+
+.luomor-toc-list .is-read a {
+	box-shadow: inset 3px 0 0 var( --wp--preset--color--accent );
+	background: var( --wp--preset--color--surface );
+	font-weight: 600;
+}
+
+/* ============================================================
+   章节阅读
+   ============================================================ */
+
+.luomor-chapter-header {
+	max-width: var( --luomor-reading-width );
+	margin: 0 auto;
+	gap: 1.5rem;
+}
+
+.luomor-chapter-heading {
+	min-width: 0;
+}
+
+.luomor-chapter-heading .wp-block-post-title {
+	margin: 0.4rem 0 0;
+	font-size: clamp( 1.75rem, 4vw, 2.75rem );
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+.luomor-novel-back-link {
+	color: var( --luomor-text-secondary );
+	font-size: 0.875rem;
+	text-decoration: none;
+}
+
+.luomor-novel-back-link:hover {
+	color: var( --wp--preset--color--primary );
+}
+
+.luomor-reading-tools,
+.luomor-reading-tools .wp-block-buttons {
+	gap: 0.5rem;
+}
+
+.luomor-reading-tools .wp-block-button__link {
+	min-width: 44px;
+	padding: 0.55rem 0.8rem;
+	border: 1px solid var( --wp--preset--color--muted );
+	background: transparent;
+	color: var( --wp--preset--color--ink );
+	box-shadow: none;
+}
+
+.luomor-reading-tools .wp-block-button__link:hover {
+	border-color: var( --wp--preset--color--accent );
+	background: var( --wp--preset--color--surface );
+	color: var( --wp--preset--color--primary );
+}
+
+.luomor-chapter-content {
+	box-sizing: border-box;
+	max-width: var( --luomor-reading-width );
+	margin: 0 auto;
+	padding: 2.5rem 0;
+	color: var( --wp--preset--color--ink );
+	font-family: var( --wp--preset--font-family--reading-serif );
+	font-size: 1.125rem;
+	line-height: 2;
+	overflow-wrap: break-word;
 }
 
 .luomor-chapter-content p {
-	margin-bottom: 1.5em;
+	margin: 0 0 1.35em;
+	text-align: justify;
 	text-indent: 2em;
+	text-justify: inter-ideograph;
 }
 
 .luomor-chapter-content h2,
 .luomor-chapter-content h3,
 .luomor-chapter-content h4 {
+	margin: 2.2em 0 1em;
 	text-indent: 0;
-	margin-top: 2em;
-	margin-bottom: 1em;
+	line-height: 1.45;
 }
 
-/* 字号切换 */
-.luomor-chapter-content.luomor-font-small {
-	font-size: 14px !important;
+.luomor-chapter-content blockquote {
+	margin: 2em 0;
+	padding: 0.25rem 0 0.25rem 1.25rem;
+	border-left: 3px solid var( --wp--preset--color--accent );
+	color: var( --luomor-text-secondary );
 }
 
-.luomor-chapter-content.luomor-font-normal {
-	font-size: 16px !important;
+.luomor-chapter-content blockquote p:last-child {
+	margin-bottom: 0;
 }
 
-.luomor-chapter-content.luomor-font-medium {
-	font-size: 18px !important;
+.luomor-chapter-content img {
+	height: auto;
+	margin: 2rem auto;
+	border-radius: 4px;
 }
 
-.luomor-chapter-content.luomor-font-large {
-	font-size: 20px !important;
-}
+.luomor-chapter-content.luomor-font-small { font-size: 0.875rem !important; }
+.luomor-chapter-content.luomor-font-normal { font-size: 1rem !important; }
+.luomor-chapter-content.luomor-font-medium { font-size: 1.125rem !important; }
+.luomor-chapter-content.luomor-font-large { font-size: 1.25rem !important; }
+.luomor-chapter-content.luomor-font-x-large { font-size: 1.5rem !important; }
 
-.luomor-chapter-content.luomor-font-x-large {
-	font-size: 24px !important;
-}
-
-/* ============================================================
-   章节导航
-   ============================================================ */
-
+/* 章节导航 */
 .luomor-chapter-nav {
-	max-width: 720px;
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) auto minmax( 0, 1fr );
+	align-items: stretch;
+	gap: 1rem;
+	box-sizing: border-box;
+	max-width: var( --luomor-reading-width );
 	margin: 0 auto;
-	padding: 1.5rem 1rem;
-	border-top: 1px solid var( --wp--preset--color--muted, #f0ece6 );
-	border-bottom: 1px solid var( --wp--preset--color--muted, #f0ece6 );
+	border-top: 1px solid var( --wp--preset--color--muted );
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+}
+
+.luomor-chapter-prev,
+.luomor-chapter-next,
+.luomor-chapter-toc {
+	min-width: 0;
+}
+
+.luomor-chapter-next {
+	align-items: flex-end !important;
+	text-align: right;
 }
 
 .luomor-nav-link {
-	text-decoration: none;
-	color: inherit;
 	display: block;
-	padding: 0.5rem 1rem;
-	border-radius: 8px;
-	transition: background 0.2s ease;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	padding: 0.85rem 1rem;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	color: var( --wp--preset--color--ink );
+	text-decoration: none;
+	transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .luomor-nav-link:hover {
-	background: var( --wp--preset--color--muted, #f0ece6 );
+	border-color: var( --wp--preset--color--muted );
+	background: var( --wp--preset--color--surface );
 }
 
 .luomor-nav-label {
+	color: var( --wp--preset--color--primary );
 	font-size: 0.75rem;
-	color: var( --wp--preset--color--primary, #8b5cf6 );
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
+	letter-spacing: 0.08em;
 }
 
 .luomor-nav-title {
-	font-weight: 500;
 	display: block;
-	margin-top: 0.25rem;
+	margin-top: 0.35rem;
+	font-weight: 500;
+	line-height: 1.55;
 }
 
 .luomor-toc-link {
-	display: inline-block;
-	padding: 0.5rem 1.5rem;
-	background: var( --wp--preset--color--primary, #8b5cf6 );
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 88px;
+	min-height: 44px;
+	padding: 0.65rem 1.25rem;
+	border-radius: 4px;
+	background: var( --wp--preset--color--primary );
 	color: #fff;
-	border-radius: 8px;
+	font-weight: 600;
 	text-decoration: none;
-	font-weight: 500;
 }
 
 .luomor-toc-link:hover {
-	background: var( --wp--preset--color--primary, #7c3aed );
+	background: var( --wp--preset--color--ink );
+	color: var( --wp--preset--color--paper );
 }
 
-.luomor-novel-back-link {
-	color: var( --wp--preset--color--primary, #8b5cf6 );
-	text-decoration: none;
-	font-size: 0.875rem;
+.luomor-comments {
+	max-width: var( --luomor-reading-width );
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.wp-block-comment-template {
+	padding: 0;
+}
+
+.wp-block-comment-template > li {
+	padding: 1.25rem 0;
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+}
+
+.wp-block-comment-author-name,
+.wp-block-comment-date,
+.wp-block-comment-edit-link {
+	font-size: 0.8125rem;
+}
+
+.wp-block-comment-content {
+	font-family: var( --wp--preset--font-family--reading-serif );
+	line-height: 1.85;
+}
+
+.wp-block-post-comments-form input,
+.wp-block-post-comments-form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	border: 1px solid var( --wp--preset--color--muted );
+	border-radius: 4px;
+	background: var( --wp--preset--color--surface );
+	color: var( --wp--preset--color--ink );
 }
 
 /* ============================================================
-   收藏按钮
+   归档、筛选、搜索与分页
    ============================================================ */
 
-.luomor-bookmark-btn button {
-	display: flex;
-	align-items: center;
+.luomor-taxonomy-layout {
+	gap: 2.5rem;
+}
+
+.luomor-filter-sidebar {
+	min-width: 0;
+}
+
+.luomor-filter-group {
+	margin-bottom: 1.5rem;
+	padding: 0 0 1.25rem;
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+}
+
+.luomor-filter-group > .wp-block-heading {
+	margin-bottom: 0.75rem;
+	font-family: var( --wp--preset--font-family--ui-sans );
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.luomor-search-form {
+	max-width: 720px;
+	margin-bottom: 3rem;
+}
+
+.luomor-search-results-section {
+	margin-top: 3rem;
+}
+
+.luomor-chapter-result {
+	padding: 0 0 1.25rem;
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+}
+
+.luomor-chapter-result .wp-block-post-title {
+	margin: 0;
+}
+
+.luomor-chapter-result p {
+	margin: 0;
+	color: var( --luomor-text-secondary );
+}
+
+.luomor-search-dropdown {
+	border-radius: 5px !important;
+	box-shadow: 0 12px 32px var( --luomor-book-shadow ) !important;
+}
+
+.luomor-search-item:hover,
+.luomor-search-item:focus {
+	background: var( --wp--preset--color--muted );
+}
+
+.luomor-search-item-excerpt {
+	color: var( --luomor-text-secondary ) !important;
+}
+
+.luomor-search-empty,
+.wp-block-query-no-results {
+	padding: 1.5rem;
+	border: 1px dashed var( --wp--preset--color--muted );
+	color: var( --luomor-text-secondary );
+	text-align: center;
+}
+
+.wp-block-query-pagination {
 	gap: 0.5rem;
+	margin-top: 2.5rem;
 }
 
-.luomor-bookmark-btn .bookmark-icon {
-	font-size: 1.2em;
+.wp-block-query-pagination a,
+.wp-block-query-pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 40px;
+	min-height: 40px;
+	padding: 0.4rem 0.7rem;
+	border: 1px solid var( --wp--preset--color--muted );
+	border-radius: 3px;
+	color: var( --wp--preset--color--ink );
 }
 
-.luomor-bookmark-btn.is-bookmarked .bookmark-icon {
-	color: #ef4444;
+.wp-block-query-pagination .current {
+	border-color: var( --wp--preset--color--primary );
+	background: var( --wp--preset--color--primary );
+	color: #fff;
+}
+
+.luomor-index-page .wp-block-post-template > li {
+	padding: 0.5rem 0 2rem;
+	border-bottom: 1px solid var( --wp--preset--color--muted );
+}
+
+.luomor-index-page .wp-block-post-title {
+	margin-bottom: 0.35rem;
+}
+
+.luomor-error-page {
+	text-align: center;
+}
+
+.luomor-error-code {
+	margin: 0;
+	color: var( --wp--preset--color--accent );
+	font-family: var( --wp--preset--font-family--reading-serif );
+	font-size: clamp( 5rem, 18vw, 10rem );
+	font-weight: 700;
+	line-height: 1;
+	opacity: 0.28;
+}
+
+.luomor-error-page .wp-block-search {
+	margin-right: auto;
+	margin-left: auto;
+}
+
+/* ============================================================
+   页脚与通知
+   ============================================================ */
+
+.wp-block-group.site-footer {
+	box-sizing: border-box;
+	max-width: 1200px;
+	margin: 4rem auto 0;
+}
+
+.site-footer .wp-block-site-title {
+	font-family: var( --wp--preset--font-family--reading-serif );
+	font-weight: 700;
+}
+
+.site-footer p {
+	color: var( --luomor-text-secondary );
+}
+
+.site-footer .wp-block-navigation a {
+	color: var( --luomor-text-secondary );
+}
+
+.luomor-footer-powered {
+	margin-top: 1.5rem;
+	font-size: 0.75rem;
+}
+
+.luomor-notice {
+	max-width: min( 360px, calc( 100vw - 32px ) );
+	box-sizing: border-box;
+	border-radius: 5px !important;
+	font-family: var( --wp--preset--font-family--ui-sans );
+	line-height: 1.6;
+	animation: luomor-notice-in 220ms ease;
+}
+
+@keyframes luomor-notice-in {
+	from { opacity: 0; transform: translateY( -8px ); }
+	to { opacity: 1; transform: translateY( 0 ); }
 }
 
 /* ============================================================
@@ -218,193 +992,412 @@ body {
    ============================================================ */
 
 body.luomor-dark-mode {
-	--wp--preset--color--paper: #1a1a2e;
-	--wp--preset--color--ink: #e0e0e0;
-	--wp--preset--color--surface: #16213e;
-	--wp--preset--color--muted: #0f3460;
+	--wp--preset--color--paper: #191713;
+	--wp--preset--color--ink: #e9e1d5;
+	--wp--preset--color--primary: #d9a441;
+	--wp--preset--color--accent: #e5b65a;
+	--wp--preset--color--surface: #24211c;
+	--wp--preset--color--muted: #353028;
+	--luomor-text-secondary: #b8afa2;
+	--luomor-book-shadow: rgba( 0, 0, 0, 0.34 );
+	color-scheme: dark;
 }
 
-body.luomor-dark-mode .luomor-chapter-content {
-	color: #d4d4d4;
+.luomor-dark-mode :where( .wp-element-button, .wp-block-button__link, .wp-block-search__button, .luomor-toc-link ):not( .is-style-outline .wp-block-button__link ) {
+	color: #191713;
 }
 
-body.luomor-dark-mode .luomor-novel-card {
-	background: #16213e;
+.luomor-dark-mode .luomor-reading-tools .wp-block-button__link {
+	color: var( --wp--preset--color--ink );
 }
 
-body.luomor-dark-mode .luomor-genre-tag {
-	background: #0f3460;
+.luomor-dark-mode .luomor-reading-tools .wp-block-button__link:hover {
+	color: var( --wp--preset--color--primary );
 }
 
-body.luomor-dark-mode .luomor-genre-tag:hover {
-	background: var( --wp--preset--color--primary, #a78bfa );
+.luomor-dark-mode .luomor-toc-link:hover {
+	color: #191713;
 }
 
-/* ============================================================
-   搜索建议下拉
-   ============================================================ */
-
-.luomor-search-item:hover,
-.luomor-search-item:focus {
-	background: var( --wp--preset--color--muted, #f0ece6 );
+.luomor-dark-mode .wp-block-query-pagination .current {
+	color: #191713;
 }
 
-.luomor-search-empty {
-	padding: 15px;
-	text-align: center;
-	color: #999;
-}
-
-/* ============================================================
-   小说详情页元信息
-   ============================================================ */
-
-.luomor-novel-meta {
-	color: #666;
-	font-size: 0.875rem;
-	margin-top: 1rem;
-}
-
-.luomor-tag-list {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem;
-}
-
-.luomor-tag-list a {
-	color: var( --wp--preset--color--primary, #8b5cf6 );
-	text-decoration: none;
-	font-size: 0.75rem;
+.luomor-dark-mode .luomor-status-badge a {
+	background: var( --wp--preset--color--surface );
 }
 
 /* ============================================================
-   目录列表
+   平板适配
    ============================================================ */
 
-.luomor-toc-list {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-
-.luomor-toc-list li {
-	border-bottom: 1px solid var( --wp--preset--color--muted, #f0ece6 );
-}
-
-.luomor-toc-list li:last-child {
-	border-bottom: none;
-}
-
-.luomor-toc-list a {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 0.75rem 0.5rem;
-	text-decoration: none;
-	color: inherit;
-	transition: background 0.15s ease;
-}
-
-.luomor-toc-list a:hover {
-	background: var( --wp--preset--color--muted, #f0ece6 );
-}
-
-.luomor-toc-list .chapter-number {
-	font-size: 0.75rem;
-	color: #999;
-}
-
-.luomor-toc-list .is-read a {
-	background: var( --wp--preset--color--muted, #f0ece6 );
-	font-weight: 500;
-}
-
-/* ============================================================
-   首页英雄区
-   ============================================================ */
-
-.luomor-hero-tagline {
-	font-size: var( --wp--preset--font-size--large, 1.25rem );
-	color: #666;
-	margin-top: 0.5rem;
-}
-
-.luomor-home-search {
-	max-width: 600px;
-	margin: 0 auto 2rem;
-}
-
-.luomor-genre-nav {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.5rem;
-	margin: 1.5rem 0;
-}
-
-/* ============================================================
-   消息通知
-   ============================================================ */
-
-.luomor-notice {
-	animation: luomor-notice-in 0.3s ease;
-}
-
-@keyframes luomor-notice-in {
-	from {
-		opacity: 0;
-		transform: translateY( -10px );
+@media ( max-width: 1024px ) {
+	.wp-block-group.site-header {
+		grid-template-columns: auto minmax( 0, 1fr ) minmax( 170px, 220px ) auto;
+		gap: 0.9rem;
 	}
-	to {
-		opacity: 1;
-		transform: translateY( 0 );
+
+	.luomor-novel-hero {
+		grid-template-columns: 220px minmax( 0, 1fr );
+		gap: 2.5rem;
+	}
+
+	.luomor-taxonomy-layout {
+		gap: 1.75rem;
 	}
 }
-
-/* ============================================================
-   响应式适配
-   ============================================================ */
 
 @media ( max-width: 782px ) {
+	.wp-block-group.site-header {
+		grid-template-columns: minmax( 0, 1fr ) auto auto;
+		gap: 0.75rem 1rem;
+		padding-top: 0.75rem !important;
+		padding-bottom: 0.75rem !important;
+	}
+
+	.site-header > .wp-block-navigation {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.site-header > .luomor-header-search {
+		grid-column: 1 / -1;
+		grid-row: 2;
+	}
+
+	.site-header > .luomor-header-auth {
+		grid-column: 3;
+		grid-row: 1;
+	}
+
+	.luomor-home-hero {
+		margin-bottom: 2.5rem;
+	}
+
+	.luomor-home-section {
+		margin-top: 2.75rem;
+	}
+
+	.wp-block-post-template.is-layout-grid {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) ) !important;
+		gap: 1.75rem 1.25rem;
+	}
+
+	.luomor-novel-card .wp-block-post-excerpt__excerpt {
+		-webkit-line-clamp: 2;
+	}
+
+	.luomor-novel-hero {
+		grid-template-columns: 170px minmax( 0, 1fr );
+		gap: 1.75rem;
+	}
+
+	.luomor-novel-info .wp-block-post-title {
+		font-size: clamp( 1.75rem, 6vw, 2.5rem );
+	}
+
+	.luomor-novel-taxonomies {
+		align-items: flex-start;
+	}
+
+	.luomor-novel-description,
+	.luomor-novel-directory {
+		margin-top: 2.5rem;
+	}
+
+	.luomor-toc-list {
+		grid-template-columns: minmax( 0, 1fr );
+	}
+
 	.luomor-chapter-content {
-		padding: 1.5rem 0.75rem;
-		font-size: 16px;
+		padding: 2rem 0;
+		font-size: 1.0625rem;
+	}
+
+	.luomor-chapter-header {
+		align-items: flex-start;
+	}
+
+	.luomor-taxonomy-layout {
+		display: block;
+	}
+
+	.luomor-filter-sidebar {
+		width: 100% !important;
+		margin-bottom: 2rem;
+	}
+
+	.luomor-filter-group {
+		margin-bottom: 1rem;
+	}
+
+	.luomor-taxonomy-results {
+		width: 100% !important;
+	}
+
+	.luomor-search-results-section {
+		margin-top: 2.25rem;
+	}
+
+	.wp-block-query-pagination {
+		flex-wrap: wrap;
+	}
+}
+
+/* ============================================================
+   手机适配
+   ============================================================ */
+
+@media ( max-width: 600px ) {
+	body {
+		--luomor-reading-width: 100%;
+	}
+
+	main.wp-block-group {
+		margin-top: 2rem !important;
+		margin-bottom: 2.5rem !important;
+	}
+
+	.site-header .wp-block-site-logo img {
+		width: 34px;
+		height: 34px;
+	}
+
+	.site-header .wp-block-site-title {
+		font-size: 1.0625rem;
+	}
+
+	.luomor-header-auth {
+		font-size: 0.8125rem;
+	}
+
+	.luomor-home-hero {
+		padding: 2.5rem 1.25rem;
+		border-left-width: 4px;
+	}
+
+	.luomor-home-hero::after {
+		right: -0.05em;
+		font-size: 11rem;
+	}
+
+	.luomor-home-hero .wp-block-heading {
+		font-size: clamp( 2.25rem, 11vw, 3.25rem );
+		line-height: 1.3;
+	}
+
+	.luomor-hero-tagline {
+		margin-bottom: 1.5rem;
+		font-size: 1rem;
+	}
+
+	.luomor-home-search .wp-block-search__button {
+		padding-right: 0.9rem;
+		padding-left: 0.9rem;
+	}
+
+	.luomor-home-section {
+		margin-top: 2.25rem;
+	}
+
+	.wp-block-post-template.is-layout-grid {
+		gap: 1.5rem 0.9rem;
+	}
+
+	.luomor-novel-card {
+		padding-bottom: 1rem;
+	}
+
+	.luomor-novel-card .wp-block-post-featured-image {
+		margin-bottom: 0.85rem;
+	}
+
+	.luomor-novel-card .wp-block-post-title {
+		font-size: 1rem;
+	}
+
+	.luomor-novel-card .wp-block-post-excerpt {
+		font-size: 0.8125rem;
+	}
+
+	.luomor-novel-card-pattern {
+		grid-template-columns: 110px minmax( 0, 1fr );
+		gap: 1rem;
+	}
+
+	.luomor-novel-hero {
+		grid-template-columns: 108px minmax( 0, 1fr );
+		gap: 1rem;
+		align-items: start;
+	}
+
+	.luomor-novel-cover .wp-block-post-featured-image {
+		margin-right: 5px;
+	}
+
+	.luomor-novel-cover img {
+		border-radius: 3px 7px 7px 3px;
+		box-shadow: -4px 4px 0 var( --wp--preset--color--muted ), -5px 5px 0 var( --luomor-book-shadow );
+	}
+
+	.luomor-novel-info .wp-block-post-title {
+		margin-bottom: 0.65rem;
+		font-size: clamp( 1.45rem, 7vw, 1.9rem );
+	}
+
+	.luomor-novel-taxonomies {
+		gap: 0.35rem 0.5rem;
+		margin-bottom: 0.65rem;
+	}
+
+	.luomor-novel-taxonomies .luomor-tag-list {
+		display: none;
+	}
+
+	.luomor-novel-meta {
+		margin-bottom: 0.85rem;
+		font-size: 0.75rem;
+	}
+
+	.luomor-bookmark-btn .wp-element-button {
+		min-width: 0;
+		min-height: 40px;
+		padding: 0.5rem 0.75rem;
+		font-size: 0.8125rem;
+	}
+
+	.luomor-novel-description .wp-block-post-content {
+		font-size: 1rem;
+	}
+
+	.luomor-toc-list a {
+		padding-right: 0.35rem;
+		padding-left: 0.35rem;
+	}
+
+	.luomor-chapter-header {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.luomor-reading-tools {
+		align-self: flex-end;
+	}
+
+	.luomor-chapter-content {
+		padding: 1.5rem 0;
+		font-size: 1.0625rem;
+		line-height: 1.95;
+	}
+
+	.luomor-chapter-content p {
+		margin-bottom: 1.2em;
 	}
 
 	.luomor-chapter-nav {
-		flex-direction: column;
-		gap: 1rem;
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+		gap: 0.75rem;
+	}
+
+	.luomor-chapter-toc {
+		grid-column: 1 / -1;
+		grid-row: 1;
+		justify-content: stretch !important;
+	}
+
+	.luomor-toc-link {
+		width: 100%;
 	}
 
 	.luomor-chapter-prev,
 	.luomor-chapter-next {
+		grid-row: 2;
 		width: 100%;
 	}
 
-	.luomor-chapter-toc {
-		justify-content: center !important;
-		width: 100%;
-		text-align: center;
+	.luomor-nav-link {
+		padding: 0.75rem;
+	}
+
+	.luomor-nav-title {
+		display: -webkit-box;
+		overflow: hidden;
+		font-size: 0.875rem;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	.wp-block-group.site-footer {
+		margin-top: 2.5rem;
+		padding-top: 2rem !important;
+		padding-bottom: 2rem !important;
+	}
+
+	.site-footer > .wp-block-group {
+		gap: 1.5rem;
+	}
+
+	.luomor-error-page .wp-block-buttons {
+		flex-wrap: wrap;
+		justify-content: center;
 	}
 }
 
-@media ( max-width: 480px ) {
+@media ( max-width: 380px ) {
+	.wp-block-group.site-header {
+		column-gap: 0.6rem;
+	}
+
+	.site-header .wp-block-site-title {
+		font-size: 1rem;
+	}
+
+	.luomor-novel-card .wp-block-post-excerpt {
+		display: none;
+	}
+
+	.luomor-novel-hero {
+		grid-template-columns: 96px minmax( 0, 1fr );
+		gap: 0.85rem;
+	}
+
+	.luomor-novel-taxonomies .luomor-genre-tags {
+		display: none;
+	}
+}
+
+/* 减少动态效果 */
+@media ( prefers-reduced-motion: reduce ) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* 打印章节时仅保留必要内容 */
+@media print {
+	.site-header,
+	.site-footer,
+	.luomor-reading-tools,
+	.luomor-chapter-nav,
+	.luomor-progress-bar,
+	.wp-block-comments {
+		display: none !important;
+	}
+
+	body {
+		background: #fff !important;
+		color: #000 !important;
+	}
+
 	.luomor-chapter-content {
-		font-size: 15px;
-		line-height: 1.7;
+		max-width: none;
+		padding: 0;
+		color: #000;
+		font-size: 11pt;
 	}
-
-	.luomor-novel-card .wp-block-post-featured-image {
-		aspect-ratio: auto;
-	}
-}
-
-/* ============================================================
-   页脚
-   ============================================================ */
-
-.luomor-footer-powered {
-	color: #999;
-	font-size: 0.75rem;
-	margin-top: 1rem;
 }

@@ -1,28 +1,41 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--xl);margin-bottom:var(--wp--preset--spacing--xl)">
+<!-- wp:group {"tagName":"main","className":"luomor-home","style":{"spacing":{"margin":{"top":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group luomor-home" style="margin-top:var(--wp--preset--spacing--xl);margin-bottom:var(--wp--preset--spacing--xl)">
 
-<!-- wp:heading {"level":1,"align":"wide","fontSize":"huge"} -->
-<h1 class="wp-block-heading alignwide">LuomorNovel</h1>
+<!-- wp:group {"tagName":"section","align":"wide","className":"luomor-home-hero","layout":{"type":"default"}} -->
+<section class="wp-block-group alignwide luomor-home-hero">
+
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading">读一个故事，<br />写万千世界。</h1>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph {"align":"center","className":"luomor-hero-tagline"} -->
-<p class="has-text-align-center luomor-hero-tagline">发现好小说，AI 辅助创作</p>
+<!-- wp:paragraph {"className":"luomor-hero-tagline"} -->
+<p class="luomor-hero-tagline">在这里发现长篇故事，也让 AI 帮你把灵感写下去。</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:search {"label":"","placeholder":"搜索小说、章节...","buttonText":"搜索","buttonPosition":"button-inside","width":100,"widthUnit":"%","className":"luomor-home-search"} /-->
 
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","align":"wide","className":"luomor-home-section","layout":{"type":"default"}} -->
+<section class="wp-block-group alignwide luomor-home-section">
+
 <!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading">小说类型</h2>
+<h2 class="wp-block-heading">按类型找故事</h2>
 <!-- /wp:heading -->
 
-<!-- wp:terms {"taxonomy":"novel_genre","textAlign":"center","className":"luomor-genre-nav"} /-->
+<!-- wp:terms {"taxonomy":"novel_genre","className":"luomor-genre-nav"} /-->
 
-<!-- wp:separator {"className":"is-style-wide"} /-->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","align":"wide","className":"luomor-home-section","layout":{"type":"default"}} -->
+<section class="wp-block-group alignwide luomor-home-section">
 
 <!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading">最新小说</h2>
+<h2 class="wp-block-heading">最新上架</h2>
 <!-- /wp:heading -->
 
 <!-- wp:query {"query":{"perPage":6,"pages":0,"offset":0,"postType":"novel","order":"desc","orderBy":"date","inherit":false}} -->
@@ -30,13 +43,13 @@
 
 <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 
-<!-- wp:group {"className":"luomor-novel-card","layout":{"type":"default"}} -->
-<div class="wp-block-group luomor-novel-card">
-<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"2/3","sizeSlug":"novel-cover-thumb","style":{"border":{"radius":"8px"}}} /-->
-<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"medium"} /-->
+<!-- wp:group {"tagName":"article","className":"luomor-novel-card","layout":{"type":"default"}} -->
+<article class="wp-block-group luomor-novel-card">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"2/3","sizeSlug":"novel-cover"} /-->
+<!-- wp:post-title {"level":3,"isLink":true} /-->
 <!-- wp:post-terms {"term":"novel_genre","className":"luomor-genre-tags","fontSize":"small"} /-->
 <!-- wp:post-excerpt {"moreText":"","excerptLength":30,"fontSize":"small"} /-->
-</div>
+</article>
 <!-- /wp:group -->
 
 <!-- /wp:post-template -->
@@ -44,10 +57,14 @@
 </div>
 <!-- /wp:query -->
 
-<!-- wp:spacer {"height":"2rem"} /-->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","align":"wide","className":"luomor-home-section","layout":{"type":"default"}} -->
+<section class="wp-block-group alignwide luomor-home-section">
 
 <!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading">连载中的小说</h2>
+<h2 class="wp-block-heading">正在连载</h2>
 <!-- /wp:heading -->
 
 <!-- wp:query {"query":{"perPage":6,"pages":0,"offset":0,"postType":"novel","order":"desc","orderBy":"date","inherit":false,"taxQuery":[{"taxonomy":"novel_status","terms":["ongoing"]}]}} -->
@@ -55,19 +72,23 @@
 
 <!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 
-<!-- wp:group {"className":"luomor-novel-card","layout":{"type":"default"}} -->
-<div class="wp-block-group luomor-novel-card">
-<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"2/3","sizeSlug":"novel-cover-thumb","style":{"border":{"radius":"8px"}}} /-->
-<!-- wp:post-title {"level":3,"isLink":true,"fontSize":"medium"} /-->
+<!-- wp:group {"tagName":"article","className":"luomor-novel-card","layout":{"type":"default"}} -->
+<article class="wp-block-group luomor-novel-card">
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"2/3","sizeSlug":"novel-cover"} /-->
+<!-- wp:post-title {"level":3,"isLink":true} /-->
 <!-- wp:post-terms {"term":"novel_genre","className":"luomor-genre-tags","fontSize":"small"} /-->
 <!-- wp:post-terms {"term":"novel_status","className":"luomor-status-badge"} /-->
-</div>
+<!-- wp:post-excerpt {"moreText":"","excerptLength":30,"fontSize":"small"} /-->
+</article>
 <!-- /wp:group -->
 
 <!-- /wp:post-template -->
 
 </div>
 <!-- /wp:query -->
+
+</section>
+<!-- /wp:group -->
 
 </main>
 <!-- /wp:group -->

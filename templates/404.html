@@ -1,21 +1,23 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|4xl","bottom":"var:preset|spacing|4xl"}}},"layout":{"type":"constrained","justifyContent":"center"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--4xl);margin-bottom:var(--wp--preset--spacing--4xl)">
+<!-- wp:group {"tagName":"main","className":"luomor-error-page","style":{"spacing":{"margin":{"top":"var:preset|spacing|2xl","bottom":"var:preset|spacing|2xl"}}},"layout":{"type":"constrained","justifyContent":"center"}} -->
+<main class="wp-block-group luomor-error-page" style="margin-top:var(--wp--preset--spacing--2xl);margin-bottom:var(--wp--preset--spacing--2xl)">
 
-<!-- wp:heading {"textAlign":"center","level":1,"fontSize":"huge"} -->
-<h1 class="wp-block-heading has-text-align-center">页面未找到</h1>
+<!-- wp:paragraph {"className":"luomor-error-code"} -->
+<p class="luomor-error-code">404</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading {"textAlign":"center","level":1,"fontSize":"x-large"} -->
+<h1 class="wp-block-heading has-text-align-center has-x-large-font-size">页面未找到</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"align":"center","fontSize":"large"} -->
-<p class="has-text-align-center">抱歉，您访问的页面不存在。</p>
+<p class="has-text-align-center has-large-font-size">页面可能已移动或删除，可以返回书架或重新搜索。</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:spacer {"height":"1rem"} /-->
 
-<!-- wp:group {"layout":{"type":"flex","justifyContent":"center"}} -->
-<div class="wp-block-group">
-<!-- wp:buttons -->
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
 <div class="wp-block-buttons">
 <!-- wp:button -->
 <div class="wp-block-button">
@@ -30,12 +32,10 @@
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
-</div>
-<!-- /wp:group -->
 
-<!-- wp:spacer {"height":"2rem"} /-->
+<!-- wp:spacer {"height":"1rem"} /-->
 
-<!-- wp:search {"label":"","placeholder":"搜索小说...","buttonText":"搜索","buttonPosition":"button-inside","width":50,"widthUnit":"%"} /-->
+<!-- wp:search {"label":"","placeholder":"搜索小说、章节...","buttonText":"搜索","buttonPosition":"button-inside","width":100,"widthUnit":"%"} /-->
 
 </main>
 <!-- /wp:group -->

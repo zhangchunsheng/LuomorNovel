@@ -3,7 +3,7 @@
  * LuomorNovel 主题引导文件
  *
  * @package     LuomorNovel
- * @version     1.0.0
+ * @version     1.1.0
  * @link        https://github.com/luomor/LuomorNovel
  */
 
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'LUOMOR_NOVEL_DIR', get_template_directory() );
 define( 'LUOMOR_NOVEL_URI', get_template_directory_uri() );
-define( 'LUOMOR_NOVEL_VERSION', '1.0.0' );
+define( 'LUOMOR_NOVEL_VERSION', '1.1.0' );
 
 // ============================================================
 // 加载模块（按依赖顺序）
