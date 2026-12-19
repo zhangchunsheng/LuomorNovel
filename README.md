@@ -150,6 +150,17 @@ LuomorNovel/
 
 ## 开发
 
+### 发布主题
+
+推送 Git tag 后，GitHub Actions 会自动打包 WordPress 主题并创建 Release。Release 标签和标题使用 tag 名称，ZIP 文件作为 Release 附件上传。
+
+```bash
+git tag v1.1.0
+git push origin v1.1.0
+```
+
+压缩包内的顶层目录为 `LuomorNovel/`，可直接通过 WordPress 后台上传安装。
+
 ### 生成翻译文件
 ```bash
 wp i18n make-pot . languages/luomor-novel.pot
